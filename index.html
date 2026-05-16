@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Calculadora Premium</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    width:100%;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:
+    linear-gradient(135deg,#0f172a,#111827,#1e293b);
+    overflow:hidden;
+}
+
+/* ===== FUNDO ===== */
+
+.bg{
+    position:absolute;
+    width:500px;
+    height:500px;
+    background:#2563eb;
+    filter:blur(150px);
+    opacity:.25;
+    border-radius:50%;
+    animation:flutuar 6s ease-in-out infinite;
+}
+
+.bg2{
+    position:absolute;
+    width:400px;
+    height:400px;
+    background:#06b6d4;
+    filter:blur(140px);
+    opacity:.20;
+    border-radius:50%;
+    right:0;
+    bottom:0;
+    animation:flutuar 8s ease-in-out infinite;
+}
+
+@keyframes flutuar{
+    0%{transform:translateY(0px);}
+    50%{transform:translateY(-25px);}
+    100%{transform:translateY(0px);}
+}
+
+/* ===== CALCULADORA ===== */
+
+.calculadora{
+    position:relative;
+    width:370px;
+    padding:25px;
+    border-radius:30px;
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(20px);
+    border:1px solid rgba(255,255,255,0.08);
+    box-shadow:
+    0 20px 50px rgba(0,0,0,0.45),
+    inset 0 1px 0 rgba(255,255,255,0.1);
+}
+
+/* ===== TELA ===== */
+
+.topo{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:15px;
+}
+
+.logo{
+    color:white;
+    font-size:1rem;
+    font-weight:600;
+}
+
+.status{
+    width:12px;
+    height:12px;
+    border-radius:50%;
+    background:#22c55e;
+    box-shadow:0 0 15px #22c55e;
+}
+
+#historico{
+    width:100%;
+    text-align:right;
+    color:#94a3b8;
+    min-height:25px;
+    margin-bottom:5px;
+    font-size:1rem;
+    overflow:hidden;
+}
+
+#display{
+    width:100%;
+    height:90px;
+    border:none;
+    outline:none;
+    background:#020617;
+    color:white;
+    border-radius:20px;
+    padding:20px;
+    text-align:right;
+    font-size:2.3rem;
+    font-weight:600;
+    margin-bottom:20px;
+    box-shadow:inset 0 0 10px rgba(0,0,0,0.4);
+}
+
+/* ===== BOTÕES ===== */
+
+.botoes{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:14px;
+}
+
+button{
+    border:none;
+    height:70px;
+    border-radius:20px;
+    font-size:1.3rem;
+    font-weight:600;
+    cursor:pointer;
+    transition:.2s;
+    color:white;
+    background:#1e293b;
+    box-shadow:
+    0 8px 20px rgba(0,0,0,0.3),
+    inset 0 1px 0 rgba(255,255,255,0.05);
+}
+
+button:hover{
+    transform:translateY(-3px);
+}
+
+button:active{
+    transform:scale(.95);
+}
+
+.numero:hover{
+    background:#334155;
+}
+
+.operador{
+    background:#2563eb;
+}
+
+.operador:hover{
+    background:#3b82f6;
+}
+
+.igual{
+    background:#16a34a;
+    grid-column:span 2;
+}
+
+.igual:hover{
+    background:#22c55e;
+}
+
+.limpar{
+    background:#dc2626;
+}
+
+.limpar:hover{
+    background:#ef4444;
+}
+
+.zero{
+    grid-column:span 2;
+}
+
+/* ===== RESPONSIVO ===== */
+
+@media(max-width:430px){
+
+    .calculadora{
+        width:95%;
+        padding:18px;
+    }
+
+    button{
+        height:65px;
+        font-size:1.2rem;
+    }
+
+    #display{
+        font-size:2rem;
+    }
+
+}
+
+</style>
+</head>
+<body>
+
+<div class="bg"></div>
+<div class="bg2"></div>
+
+<div class="calculadora">
+
+    <div class="topo">
+        <div class="logo">CALCULADORA</div>
+        <div class="status"></div>
+    </div>
+
+    <div id="historico"></div>
+
+    <input type="text" id="display" disabled>
+
+    <div class="botoes">
+
+        <button class="limpar" onclick="limpar()">C</button>
+        <button onclick="apagar()">⌫</button>
+        <button class="operador" onclick="adicionar('%')">%</button>
+        <button class="operador" onclick="adicionar('/')">÷</button>
+
+        <button class="numero" onclick="adicionar('7')">7</button>
+        <button class="numero" onclick="adicionar('8')">8</button>
+        <button class="numero" onclick="adicionar('9')">9</button>
+        <button class="operador" onclick="adicionar('*')">×</button>
+
+        <button class="numero" onclick="adicionar('4')">4</button>
+        <button class="numero" onclick="adicionar('5')">5</button>
+        <button class="numero" onclick="adicionar('6')">6</button>
+        <button class="operador" onclick="adicionar('-')">−</button>
+
+        <button class="numero" onclick="adicionar('1')">1</button>
+        <button class="numero" onclick="adicionar('2')">2</button>
+        <button class="numero" onclick="adicionar('3')">3</button>
+        <button class="operador" onclick="adicionar('+')">+</button>
+
+        <button class="zero numero" onclick="adicionar('0')">0</button>
+        <button class="numero" onclick="adicionar('.')">.</button>
+        <button class="igual" onclick="calcular()">=</button>
+
+    </div>
+
+</div>
+
+<script>
+
+const display = document.getElementById('display');
+const historico = document.getElementById('historico');
+
+function adicionar(valor){
+
+    if(display.value === 'Erro'){
+        display.value = '';
+    }
+
+    display.value += valor;
+}
+
+function limpar(){
+    display.value = '';
+    historico.innerHTML = '';
+}
+
+function apagar(){
+    display.value = display.value.slice(0,-1);
+}
+
+function calcular(){
+
+    try{
+
+        let conta = display.value;
+
+        if(conta.trim() === ''){
+            return;
+        }
+
+        let resultado = eval(conta);
+
+        historico.innerHTML = conta + ' =';
+
+        display.value = resultado;
+
+    }catch{
+
+        display.value = 'Erro';
+
+    }
+
+}
+
+/* ===== TECLADO ===== */
+
+document.addEventListener('keydown', (e)=>{
+
+    const tecla = e.key;
+
+    if(
+        !isNaN(tecla) ||
+        ['+','-','*','/','.','%'].includes(tecla)
+    ){
+        adicionar(tecla);
+    }
+
+    if(tecla === 'Enter'){
+        calcular();
+    }
+
+    if(tecla === 'Backspace'){
+        apagar();
+    }
+
+    if(tecla === 'Escape'){
+        limpar();
+    }
+
+});
+
+</script>
+
+</body>
+</html>
